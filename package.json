@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@mercuryworkshop/wisp-js": "^0.5.5",
+    "socks5server": "^4.5.4"
+  },
+  "allowScripts": {
+    "bufferutil@4.3.0": true
+  }
+}
