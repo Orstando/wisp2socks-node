@@ -3,11 +3,9 @@ const socks5server = require("socks5server");
 const net = require("net");
 const { pipeline, Writable } = require("stream");
 
-const ws_url = "ws://localhost:5001/ws/";
-const socks_host = "127.0.0.1";
-const socks_port = 1080;
+const config = require("./config");
 
-var wisp = new client.ClientConnection(ws_url, {wisp_version: 2});
+var wisp = new client.ClientConnection(config.ws_url, {wisp_version: 2});
 var socks = socks5server.createSocksServer();
 
 wisp.onopen = () => {
@@ -36,7 +34,7 @@ wisp.onopen = () => {
       } else {
         console.log("yay, pipelines!");
       }
-    }
+    })
 
     wispstream.onmessage = (data) => {
       var text = new TextDecoder().decode(data);
@@ -51,9 +49,10 @@ wisp.onopen = () => {
 	console.error("socks server error:", e);
   })
 
-  socks.listen(socks_port, socks_host);
+  socks.listen(config.socks_port, config.socks_host);
 }
 
 wisp.onclose = () => {
   console.log("wisp closed");
+  // todo: retry
 }
